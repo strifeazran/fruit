@@ -1,5 +1,6 @@
 // Abby豬小妹水果攤：畫面。訂單、算錢、認人都在後端，這裡傳什麼後端都會再檢查一次。
 (() => {
+if(location.hostname==='strifeazran.github.io'){location.replace('https://abby-fruit.pages.dev/'+location.pathname.replace(/^\/fruit\/?/,'').replace(/index\.html$/,'')+location.search+location.hash);return}
 const API='https://script.google.com/macros/s/AKfycbxQCIh-vUWxSTrZbwZ3_545d1Ea1K2Cz3ULlsWPlwUaFC8SeZNVnSectsP0qQthwEdx/exec';
 const ROOT=new URL('.',document.currentScript.src).href,ADMIN=document.documentElement.dataset.page==='m';
 const IMG=Object.fromEntries(["guava", "navel", "aomori", "pine", "pear", "avo", "melon", "abiu", "wax", "envy", "hero", "persim", "mandy", "pitaya", "meiren", "papaya", "grape", "tomato"].map(k=>[k,ROOT+'img/'+k+'.jpg']));
