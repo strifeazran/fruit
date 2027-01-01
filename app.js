@@ -5,7 +5,7 @@ const ROOT=new URL('.',document.currentScript.src).href,ADMIN=document.documentE
 const IMG=Object.fromEntries(["guava", "navel", "aomori", "pine", "pear", "avo", "melon", "abiu", "wax", "envy", "hero", "persim", "mandy", "pitaya", "meiren", "papaya", "grape", "tomato"].map(k=>[k,ROOT+'img/'+k+'.jpg']));
 const KEY='fruit_session',mem={get(){try{return localStorage.getItem(KEY)||''}catch(e){return''}},set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}};
 const TEST=!ADMIN&&new URLSearchParams(location.search).get('test')==='1';
-const api=async q=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(q),credentials:'omit',signal:c.signal});return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
+const api=async q=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),40000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify({...q,w:location.hostname}),credentials:'omit',signal:c.signal});return await r.json()}catch(e){return null}finally{clearTimeout(t)}};
 let BOOT={};
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),money=n=>'$'+Number(n||0).toLocaleString('en-US');
 const amt=x=>x.dn>1&&x.dp?Math.floor(x.q/x.dn)*x.dp+x.q%x.dn*x.p:x.p*x.q,sum=l=>l.reduce((a,x)=>a+amt(x),0);
@@ -16,7 +16,7 @@ cherry:'<path d="M32 60Q42 26 66 14 70 40 70 58" fill="none" stroke="#4c9a3f" st
 kiwi:'<circle cx="50" cy="52" r="38" fill="#8a6a3c"/><circle cx="50" cy="52" r="33" fill="#cfd94a"/><circle cx="50" cy="52" r="19" fill="#d9304f"/><circle cx="50" cy="52" r="7" fill="#fff3d0"/>',
 rockit:'<path d="M50 34C14 14 6 92 50 88 94 92 86 14 50 34" fill="#c21d3f"/>'+leaf,
 any:'<circle cx="50" cy="58" r="32" fill="#f7941d"/><path d="M50 90a32 32 0 0 0 32-32Q70 82 50 90" fill="#dc7a0c"/>'+leaf};
-const WEB='https://strifeazran.github.io/fruit/img/';
+const WEB=ROOT+'img/';
 const pic=i=>{const v=i.img||'',d=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)?v:/^web:[a-z0-9-]{1,40}$/.test(v)?WEB+v.slice(4)+'.jpg':IMG[v];return d?`<img class="pic" src="${d}" alt="">`:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${IC[i.img]||IC.any}</svg>`};
 const price=i=>!i.p?`<div class="pr"><small>${i.k==='ask'?'價格問店裡':'依現場實價'}</small></div>`:`<div class="pr">${money(i.p)} <small>／${esc(i.u)}</small></div>${i.dn>1&&i.dp?`<div class="deal">滿 ${i.dn} 份 ${money(i.dp)}</div>`:''}`;
 const loose=u=>/斤$/.test(u)&&!/公斤$/.test(u);
