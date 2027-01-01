@@ -30,7 +30,7 @@ const say=(id,t)=>{const e=$(id);if(e)e.textContent=t||''};
 const shop=()=>{
  let D=BOOT.data,cart={},step='browse',how=0,day=0,slot=0,rid=uuid(),done=null;
  $('app').innerHTML=`<div class="testbar" id="tb" hidden><div class="w">測試中：只有你看得到這條，你送的單號會有 T。</div></div>
- <div id="browse"><div class="hero"><img src="${IMG.hero}" alt="攤上的肚臍丁、小蜜柑和美人柑"><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>Abby豬小妹水果攤。在這裡訂，來攤上拿或送到家，付現金。</p></div></div>
+ <div id="browse"><div class="hero"><img src="${IMG.hero}" alt="攤上的肚臍丁、小蜜柑和美人柑"><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>Abby豬小妹水果攤。在這裡訂，來攤上拿或送到家。現金、LINE Pay、轉帳都可以。</p></div></div>
  <div class="w"><p class="closed" id="shut" hidden></p><p class="closed nx" id="nxday" hidden></p><div id="lists"></div><div style="height:28px"></div></div>
  <div class="cart" id="cart" hidden><div class="w"><button class="go" id="next" type="button"><span id="cn"></span><span>去填資料</span></button></div></div></div>
  <div id="fill" hidden><div class="w"><form id="f" novalidate><button type="button" id="back" style="margin-top:16px">回去再選</button>
@@ -57,15 +57,15 @@ const shop=()=>{
  const draw=()=>{const a=document.activeElement,key=a&&a.dataset&&a.dataset.a?[a.dataset.a,a.dataset.id]:null;
   const dv=D.deliver,dOpen=dv.open||D.test;if(!dOpen)how=0;if(!days()[day])day=0;const c=cur();if(clamp()&&step==='fill')say('err',D.free?'有幾樣現在不能訂，已經幫你拿掉，請看一下。':'有幾樣份數不夠，已經幫你改了，請看一下。');
   const SL=c.now?D.slots:D.slots2;if(!SL[slot])slot=0;const L=lines(),n=L.reduce((s,x)=>s+x.q,0),T=sum(L);if(!n&&step==='fill')step='browse';
-  $('tb').hidden=!D.test;$('shut').hidden=!D.closed;say('shut',D.closed);$('nxday').hidden=!!c.now;say('nxday',`${D.off?'今天休息':'今天結單了'}，現在訂的是${c.t}${how?'送':'來拿'}。${!how&&dOpen&&(D.when[1].days[0]||{}).now?`外送在 ${D.when[1].cut} 前訂，今天還能送。`:''}`);
+  $('tb').hidden=!D.test;$('shut').hidden=!D.closed;say('shut',D.closed);$('nxday').hidden=!!c.now;say('nxday',`${D.off?'今天休息':'今天結單了'}，現在訂的是${c.t}${how?'送':(SL.length<2?SL[0]:'')+'來拿'}。${!how&&dOpen&&(D.when[1].days[0]||{}).now?`外送在 ${D.when[1].cut} 前訂，今天還能送。`:''}`);
   $('lists').innerHTML=sec('sell',c.now?'今天可以訂':'可以先訂',c.now?'按＋加一份，價格照攤上的牌子。':'按＋加一份。當天沒進到貨，攤上會打電話跟你說。')+sec('here','到攤現場買','這幾樣要過磅，或照當天的價格，要到攤上買。')+sec('ask','價格問攤上','價格還沒放上來，還不能訂。');
   $('cart').hidden=!n;say('cn',`${n} 份，${money(T)}`);for(const s of['browse','fill','ok'])$(s).hidden=step!==s;
   $('sum').innerHTML=L.map(x=>`<li><span>${esc(x.n)}（${esc(x.u)}）×${x.q}</span><b>${money(amt(x))}</b></li>`).join('');
-  const fee=feeOf(T);$('tots').innerHTML=(how?`<div class="tot" style="padding-bottom:0"><span>外送費</span><span>${fee===null?'待定':fee?money(fee):'免運'}</span></div>`:'')+`<div class="tot"><span>${how?'送到付現金':'到攤付現金'}</span><span class="pr">${money(T+(how&&fee||0))}</span></div>`+(how&&fee&&dv.free?`<p class="mute">再買 ${money(dv.free-T)} 就免運。</p>`:'');
+  const fee=feeOf(T);$('tots').innerHTML=(how?`<div class="tot" style="padding-bottom:0"><span>外送費</span><span>${fee===null?'待定':fee?money(fee):'免運'}</span></div>`:'')+`<div class="tot"><span>${how?'送到再付':'到攤再付'}<small class="mute" style="display:block;font-weight:500">現金、LINE Pay、轉帳都可以</small></span><span class="pr">${money(T+(how&&fee||0))}</span></div>`+(how&&fee&&dv.free?`<p class="mute">再買 ${money(dv.free-T)} 就免運。</p>`:'');
   radios('how',[{t:'來攤上拿'},{t:dOpen?'外送到家':'外送（還沒開放）',off:!dOpen}],how);radios('days',days(),day);radios('slots',SL,slot);
   $('daybox').hidden=days().length<2;$('slotbox').hidden=!!how||SL.length<2;say('whenline',how?`${c.t}送${dv.by?`，${dv.by} 前送到`:''}。`:`${c.t}${SL.length<2?SL[0]:''}來拿。`);say('tipline',how?'':D.tip);$('sendbox').hidden=!how;
   say('tonote',[dv.area&&`送${dv.area}，太遠的話攤上會打電話跟你說。`,dv.free&&`滿 ${money(dv.free)} 免運${dv.fee?`，沒滿收 ${money(dv.fee)}`:''}。`,D.when[1].cut&&`${D.when[1].cut} 前訂當天送，過了就下一個開攤日送。`].filter(Boolean).join(''));say('after',D.after);
-  if(done)$('okb').innerHTML=`<div class="sign hand">訂好了</div><h2 tabindex="-1" id="okh" style="margin-top:8px">${esc(done.day)} ${esc(done.slot)}${done.how?'送到':'來拿'}</h2><p>單號 <b>${esc(done.no)}</b>。${done.how?`送到 ${esc(done.ad)}。`:`到攤跟老闆說「${esc(done.name)}」就可以。`}可以截圖留著。</p>${done.how||!D.tip?'':`<p class="mute" style="margin-top:6px">${esc(D.tip)}</p>`}<ul class="sum" style="margin-top:14px">${done.lines.map(x=>`<li><span>${esc(x.n)}（${esc(x.u)}）×${x.q}</span><b>${money(amt(x))}</b></li>`).join('')}${done.how?`<li><span>外送費</span><b>${done.fee===null?'待定':done.fee?money(done.fee):'免運'}</b></li>`:''}</ul><div class="tot"><span>${done.how?'送到付現金':'到攤付現金'}</span><span class="pr">${money(done.tot)}</span></div><button class="wide" type="button" data-a="again">再訂一張</button>`;
+  if(done)$('okb').innerHTML=`<div class="sign hand">訂好了</div><h2 tabindex="-1" id="okh" style="margin-top:8px">${esc(done.day)} ${esc(done.slot)}${done.how?'送到':'來拿'}</h2><p>單號 <b>${esc(done.no)}</b>。${done.how?`送到 ${esc(done.ad)}。`:`到攤跟老闆說「${esc(done.name)}」就可以。`}可以截圖留著。</p>${done.how||!D.tip?'':`<p class="mute" style="margin-top:6px">${esc(D.tip)}</p>`}<ul class="sum" style="margin-top:14px">${done.lines.map(x=>`<li><span>${esc(x.n)}（${esc(x.u)}）×${x.q}</span><b>${money(amt(x))}</b></li>`).join('')}${done.how?`<li><span>外送費</span><b>${done.fee===null?'待定':done.fee?money(done.fee):'免運'}</b></li>`:''}</ul><div class="tot"><span>${done.how?'送到再付':'到攤再付'}<small class="mute" style="display:block;font-weight:500">現金、LINE Pay、轉帳都可以</small></span><span class="pr">${money(done.tot)}</span></div><button class="wide" type="button" data-a="again">再訂一張</button>`;
   if(key){const el=[...document.querySelectorAll(`[data-a="${key[0]}"]`)].find(e=>e.dataset.id===key[1]&&!e.disabled)||[...document.querySelectorAll('[data-a=inc]')].find(e=>e.dataset.id===key[1]);el&&el.focus({preventScroll:true})}};
  $('app').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,i=id&&it(id);if(b.dataset.a==='inc'&&i&&(cart[id]||0)<left(i))cart[id]=(cart[id]||0)+1;if(b.dataset.a==='dec')cart[id]=(cart[id]||0)-1;if(b.dataset.a==='again'){done=null;step='browse';scrollTo(0,0)}draw()});
  $('next').onclick=()=>{step='fill';say('err','');draw();scrollTo(0,0);$('fh').focus({preventScroll:true})};$('back').onclick=()=>{step='browse';draw();scrollTo(0,0)};
@@ -73,7 +73,7 @@ const shop=()=>{
  $('f').onsubmit=async e=>{e.preventDefault();const L=lines(),T=sum(L),name=$('nm').value.trim(),ph=$('ph').value.replace(/\D/g,''),ad=$('toaddr').value.trim(),dv=D.deliver;
   const bad=(t,id)=>{say('err',t);id&&$(id).focus()};
   if(how&&ad.length<5)return bad('請填要送到哪裡。','toaddr');if(!name)return bad('請填怎麼稱呼。','nm');if(!/^09\d{8}$/.test(ph))return bad('手機要 09 開頭，共 10 碼。','ph');
-  say('err','');say('send','送出中…');const r=await call('placeOrder',{rid,how,d:cur().d,slot,name,ph,ad,sum:T,fee:how&&feeOf(T)||0,lines:L.map(x=>({id:x.id,q:x.q,u:x.u}))});say('send','送出訂單');if(!r)return;
+  say('err','');say('send','送出中…');const r=await call('placeOrder',{rid,how,d:cur().d,slot,st:how?'':(cur().now?D.slots:D.slots2)[slot],name,ph,ad,sum:T,fee:how&&feeOf(T)||0,lines:L.map(x=>({id:x.id,q:x.q,u:x.u}))});say('send','送出訂單');if(!r)return;
   if(r.data)D=r.data,D.test=D.test||TEST&&!!BOOT.data.test;if(r.ok){done=r.ok;cart={};rid=uuid();step='ok';draw();scrollTo(0,0);$('okh').focus({preventScroll:true})}else{draw();step==='fill'?bad(r.err):(say('shut',r.err),$('shut').hidden=false)}};
  draw();
 };
@@ -111,7 +111,7 @@ const login=b=>{const u=/^https:\/\/access\.line\.me\//.test(b.url||'')?b.url:''
 
 const fail=again=>{$('app').innerHTML='<div class="login"><p>沒連上，請檢查網路再試一次。</p><button class="go wide" type="button" id="ag" style="margin-top:20px">再試一次</button></div>';$('ag').onclick=again};
 const wait=t=>{$('app').innerHTML=`<div class="login"><p role="status">${t}</p></div>`};
-const startShop=async()=>{$('app').innerHTML=`<div class="hero"><img src="${IMG.hero}" alt=""><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>Abby豬小妹水果攤。在這裡訂，來攤上拿或送到家，付現金。</p></div></div><div class="w"><p role="status" style="padding-block:32px">水果正在上架…</p></div>`;
+const startShop=async()=>{$('app').innerHTML=`<div class="hero"><img src="${IMG.hero}" alt=""><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>Abby豬小妹水果攤。在這裡訂，來攤上拿或送到家。現金、LINE Pay、轉帳都可以。</p></div></div><div class="w"><p role="status" style="padding-block:32px">水果正在上架…</p></div>`;
  const r=await api({f:'shop',...(TEST?{t:mem.get()}:{})});if(!r||!r.data)return fail(startShop);BOOT=r;shop()};
 const enter=r=>{if(r.token)mem.set(r.token);BOOT=r;r.mode==='manage'?manage():login(r)};
 const startManage=async()=>{wait('打開中…');const u=new URLSearchParams(location.search),code=u.get('code'),state=u.get('state');
