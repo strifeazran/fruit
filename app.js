@@ -1,4 +1,4 @@
-// 豬小妹水果攤：畫面。訂單、算錢、認人都在後端，這裡傳什麼後端都會再檢查一次。
+// Abby豬小妹水果攤：畫面。訂單、算錢、認人都在後端，這裡傳什麼後端都會再檢查一次。
 (() => {
 const API='https://script.google.com/macros/s/AKfycbxQCIh-vUWxSTrZbwZ3_545d1Ea1K2Cz3ULlsWPlwUaFC8SeZNVnSectsP0qQthwEdx/exec';
 const ROOT=new URL('.',document.currentScript.src).href,ADMIN=document.documentElement.dataset.page==='m';
@@ -29,7 +29,7 @@ const say=(id,t)=>{const e=$(id);if(e)e.textContent=t||''};
 const shop=()=>{
  let D=BOOT.data,cart={},step='browse',how=0,day=0,slot=0,rid=uuid(),done=null;
  $('app').innerHTML=`<div class="testbar" id="tb" hidden><div class="w">測試中：只有你看得到這條，你送的單號會有 T。</div></div>
- <div id="browse"><div class="hero"><img src="${IMG.hero}" alt="攤上的肚臍丁、小蜜柑和美人柑"><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>豬小妹水果攤。在這裡訂，來攤上拿或送到家，付現金。</p></div></div>
+ <div id="browse"><div class="hero"><img src="${IMG.hero}" alt="攤上的肚臍丁、小蜜柑和美人柑"><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>Abby豬小妹水果攤。在這裡訂，來攤上拿或送到家，付現金。</p></div></div>
  <div class="w"><p class="closed" id="shut" hidden></p><p class="closed nx" id="nxday" hidden></p><div id="lists"></div><div style="height:28px"></div></div>
  <div class="cart" id="cart" hidden><div class="w"><button class="go" id="next" type="button"><span id="cn"></span><span>去填資料</span></button></div></div></div>
  <div id="fill" hidden><div class="w"><form id="f" novalidate><button type="button" id="back" style="margin-top:16px">回去再選</button>
@@ -107,7 +107,7 @@ const login=b=>{const u=/^https:\/\/access\.line\.me\//.test(b.url||'')?b.url:''
 
 const fail=again=>{$('app').innerHTML='<div class="login"><p>沒連上，請檢查網路再試一次。</p><button class="go wide" type="button" id="ag" style="margin-top:20px">再試一次</button></div>';$('ag').onclick=again};
 const wait=t=>{$('app').innerHTML=`<div class="login"><p role="status">${t}</p></div>`};
-const startShop=async()=>{$('app').innerHTML=`<div class="hero"><img src="${IMG.hero}" alt=""><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>豬小妹水果攤。在這裡訂，來攤上拿或送到家，付現金。</p></div></div><div class="w"><p role="status" style="padding-block:32px">水果正在上架…</p></div>`;
+const startShop=async()=>{$('app').innerHTML=`<div class="hero"><img src="${IMG.hero}" alt=""><div class="w"><div class="sign"><h1>今天有什麼</h1></div><p>Abby豬小妹水果攤。在這裡訂，來攤上拿或送到家，付現金。</p></div></div><div class="w"><p role="status" style="padding-block:32px">水果正在上架…</p></div>`;
  const r=await api({f:'shop',...(TEST?{t:mem.get()}:{})});if(!r||!r.data)return fail(startShop);BOOT=r;shop()};
 const enter=r=>{if(r.token)mem.set(r.token);BOOT=r;r.mode==='manage'?manage():login(r)};
 const startManage=async()=>{wait('打開中…');const u=new URLSearchParams(location.search),code=u.get('code'),state=u.get('state');
