@@ -63,7 +63,7 @@ fieldset{border:0;margin:18px 0 0;padding:0}legend{margin-top:0}[tabindex="-1"]:
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:14px}
 table{border-collapse:collapse;font-size:14px;width:100%;min-width:960px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}th{background:var(--soft)}td:nth-child(7){white-space:normal;min-width:190px}
 .card{padding-block:16px;border-bottom:1px solid var(--line)}.card .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.mgr .it{grid-template-columns:64px minmax(0,1fr) 116px}.mgr .pic{width:64px;height:64px;border-radius:12px}.mgr svg.pic{padding:8px}
+.mgr .it{align-content:start;grid-template-columns:64px minmax(0,1fr) 116px}.mgr .pic{width:64px;height:64px;border-radius:12px}.mgr svg.pic{padding:8px}
 .sw{width:116px;min-height:56px;font-weight:700;font-size:17px;padding:6px;background:#23702f;color:#fff}.sw[aria-pressed=true]{background:light-dark(#e6dbe0,#4a333e);color:var(--ink)}
 .mgr .row{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mgr .un{background:none;border:1.5px solid var(--line);font-size:17px;min-height:48px;padding:6px 14px;white-space:nowrap}.mgr .un i{font-style:normal;font-size:11px;margin-left:8px;color:var(--mute)}
