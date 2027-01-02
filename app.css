@@ -90,3 +90,35 @@ main>section{padding-bottom:40px}#v-shop{padding-bottom:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.seg button[aria-pressed=true]{background:var(--org);color:#2b1420;font-weight:700}
 .login{max-width:480px;margin:auto;padding:48px 16px;text-align:center}.login a{display:block;background:#06c755;color:#fff;font-weight:700;font-size:18px;text-decoration:none;border-radius:12px;padding:16px;margin-top:20px}
 a.call{color:var(--mag);font-weight:700}
+
+/* 客人頁新版面 20270102：只管客人頁，管理頁不受影響 */
+html[data-page=shop]{color-scheme:light;--bg:#fff3f7;--ink:#2b1420;--mute:#74485b;--line:#f0bdd1;--org:#f9bcd6;--orgink:#4a1230;--lime:#fff;--magbg:#d1306b;--mag:#c4245f;--soft:#ffe1ec;--chat:#ffd0e2;--ok:#23702f;background:#fff3f7}
+html[data-page=shop] :is(h1,h2,.hand){font-family:"Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;font-weight:900}html[data-page=shop] :is(h3,.go){font-family:"Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;font-weight:700}
+html[data-page=shop] .sign{color:#d1306b}
+html[data-page=shop] .deal{background:#ffd0e2;color:#4a1230}
+.hero{position:relative;overflow:hidden}.hero img{position:absolute;right:0;bottom:0;width:47%;height:auto}.hero .w{position:relative;width:55%;margin:0;padding:10px 0 14px 16px}.hero p{font-size:15px;line-height:1.5}.hero h1{font-size:clamp(25px,7vw,44px);white-space:nowrap}.hero .sign{margin:6px 0 10px -6px;padding:14px 16px 13px}
+html[data-page=shop] .closed.nx{background:#ffd0e2;color:#4a1230;margin-top:16px}
+.gp{position:sticky;top:0;z-index:3;display:flex;gap:6px;padding-block:10px;margin-top:6px;background:var(--bg)}
+.gp button{flex:1 1 auto;padding:6px 9px;border-radius:99px;font-size:15px;white-space:nowrap}.gp button[aria-pressed=true]{background:var(--magbg);color:#fff;font-weight:700}
+#lists h2{margin-top:4px;font-size:26px}
+#lists .grid{grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 6px),200px),1fr));gap:12px;margin-top:12px}
+#lists .it{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px 10px;border:0;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1.5px #f9cfdf,0 3px 10px #d1306b14}
+#lists .on{box-shadow:inset 0 0 0 3px var(--mag)}
+#lists .pic{width:124px;height:124px;border-radius:50%;background:var(--soft)}#lists svg.pic{padding:22px}
+#lists .it>div:nth-child(2){flex:1}#lists h3{line-height:1.3}
+#lists .pr{font:900 23px/1.3 "Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;white-space:nowrap}#lists .pr small{font-size:15px;font-weight:500}
+#lists .st{width:100%;justify-content:space-between}#lists .st button{background:var(--soft);font-weight:700}#lists .st .go{background:var(--magbg)}
+#lists .st .go:only-child{width:100%;border-radius:99px}#lists .st b{font-size:20px}#lists .tag{padding:10px}
+.cart{box-shadow:0 -6px 18px #2b142022;border:0}
+@media(min-width:760px){.hero{min-height:290px;display:flex;align-items:center}.hero img{width:min(56%,760px)}.hero .w{width:100%;max-width:960px;margin:auto;padding:24px 16px}.hero p{font-size:18px;max-width:21em}.hero .sign{margin:0 0 16px -4px;padding:26px 40px 24px}}
+@media(min-width:760px) and (max-width:1100px){.hero p{max-width:17em}.hero img{width:50%}}
+@media(min-width:760px){.gp button{flex:0 0 auto;padding-inline:20px}}
+html[data-page=shop] :is(input:not([type=radio]),select){background:#fff;border-color:#c9708f}html[data-page=shop] .ch span{background:#fff;border-color:#c9708f}
+html[data-page=shop] .ch input:checked+span{background:var(--magbg);border-color:var(--magbg);color:#fff}html[data-page=shop] .gift{background:var(--magbg)}
+html[data-page=shop] .done{--lime:#ffd0e2}html[data-page=shop] .done .sign{color:#b81f58}html[data-page=shop] .cart{background:#fff}html[data-page=shop] .chat small{color:#4a1230}html[data-page=shop] .seg button[aria-pressed=true]{background:var(--magbg);color:#fff}html[data-page=shop] .gp button{color:#4a1230}html[data-page=shop] .gp button[aria-pressed=true]{color:#fff}
+
+/* 首圖卡通版：字在中間、水果放兩邊（接在 app.css 最後面） */
+html[data-page=shop] .hero{display:flex;align-items:center;min-height:184px;background:url(img/hero-l.svg) 2px center/90px auto no-repeat,url(img/hero-r.svg) right 2px center/90px auto no-repeat,url(img/hero-hill.svg) center bottom/100% 55% no-repeat,#f9bcd6}
+html[data-page=shop] .hero .w{width:100%;max-width:none;text-align:center;padding:12px 94px 14px;margin:0}html[data-page=shop] .hero .sign{padding:14px 18px 13px;margin:6px 0 8px}
+@media(min-width:760px){html[data-page=shop] .hero{min-height:290px;background-size:auto 274px,auto 274px,100% 55%;background-position:12px center,right 12px center,center bottom}html[data-page=shop] .hero .w{padding:24px 156px}html[data-page=shop] .hero .sign{padding:26px 44px 24px;margin:0 0 16px}html[data-page=shop] .hero p{font-size:18px;max-width:22em;margin:auto}}
+@media(min-width:1180px){html[data-page=shop] .hero{background-image:url(img/hero-wl.svg),url(img/hero-wr.svg),url(img/hero-hill.svg);background-position:calc(50% - 394px) center,calc(50% + 394px) center,center bottom}}
